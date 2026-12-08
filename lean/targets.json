@@ -24,6 +24,30 @@
           "value": "精确刻画恰有三个顶点并列达到最大度的图阶，将有限线性 Jaco 图的度结构与 Wythoff AAA 数列联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial graph J_3(x) is the three-vertex path and has one maximizer. The omitted A134859 term is a(1)=1. The first graph order in the classified subfamily is a(2)=6.",
+        "correspondence": {
+          "conclusion": "The Delta-set has cardinality three exactly for the adapted sequence orders. The graph-order realization in the selected subfamily is a consequence.",
+          "correspondence": "The endpoint table implements the degree cap after accounting for earlier neighbors. The Finset filter gives the Delta-set. The integer formula and biconditional preserve the offset and both inclusions. The realization uses the corresponding order as a witness.",
+          "definitions": "Finite linear Jaco graph from Section 2, full set of vertices of maximum finite-graph degree, and the A134859 floor formula at its original index.",
+          "hypotheses": "The explicit domains are n at least 3 and t at least 2. Each graph is the specified finite simple underlying graph with linear rule f(i)=i.",
+          "reviewer": "site-review-m1QgNm9nNjfrQDpgDICDEqN6SkTkiXHndfHfXkJol8U",
+          "scope": "All graph orders in part (c) and all retained indices. The shared p-graphical consequence is read for this subfamily using the graph-order parameter.",
+          "source_statement": "Johan Kok, arXiv:2507.16500v1, Section 2.2, Conjecture 2.5(c), printed page 5 and the shared implication on page 6."
+        },
+        "dependencies": "The frozen Lean definitions use Mathlib. The printed construction, Section 1 definition of p-graphical, OEIS A134859 offset and exact formula, and source citations establish the correspondence.",
+        "domains": "Natural numbers with the indicated lower bounds represent the graph orders and indices. All comparisons with the floor formula take place in the integers.",
+        "evidence": {
+          "audit_sha256": "5bcc56d1e4645ebb120c96d18a4173301ef70fcd3c6b62703edcd3746694897d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b326887b45ab72df631580441d6059869ce5c7c0d38221553f6fc3218ed43ff9"
+        },
+        "nonvacuity": "All orders at least 3 give nonempty finite graphs, and every retained index gives an eligible order. Table 1 gives checks at orders 6, 9 and 14.",
+        "preparer": "site-publication-ce2da63743a1696f5631d4f53d519e7836061870",
+        "reviewer": "site-review-m1QgNm9nNjfrQDpgDICDEqN6SkTkiXHndfHfXkJol8U",
+        "source_sha256": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918",
+        "target_digest": "d0db83e95d689d29437de4da5c746fd9c498b4874a757403246ddb01ef15e801"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "ce2da63743a1696f5631d4f53d519e7836061870",
         "sha256": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0db83e95d689d29437de4da5c746fd9c498b4874a757403246ddb01ef15e801"
     }
   }
