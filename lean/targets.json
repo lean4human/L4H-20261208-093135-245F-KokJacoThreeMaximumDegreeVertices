@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-093135-245F-KokJacoThreeMaximumDegreeVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_n$ be the set of all vertices of maximum degree in the finite linear Jaco graph $J_n(x)$. Kok conjectures that for every integer $n\\ge 3$, $|X_n|=3$ if and only if there is an integer $t\\ge 2$ with $n=a(t)$, where $a(t)=2\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-(t+2)$. The floor applies to the entire fraction. This is OEIS A134859 at its original index $t$, with the term $a(1)=1$ omitted. The first retained orders are $6,9,14,19,22,27,30$. The accompanying $p$-graphical clause writes $p(G)=|X|=3$ for this case. In terms of the numerical realization defined in Section 1, the parameter is the graph order $p(G)=|V(G)|$ on the family selected by $|X_n|=3$, and each retained term is realized by $J_{a(t)}(x)$.",
+          "title": "Kok’s Conjecture 2.5(c) on linear Jaco graphs with three maximum-degree vertices",
+          "value": "An exact classification of the orders at which precisely three vertices tie for maximum degree links the degree structure of finite linear Jaco graphs to the Wythoff AAA sequence."
+        },
+        "zh": {
+          "statement": "设 $X_n$ 为有限线性 Jaco 图 $J_n(x)$ 中所有达到最大度的顶点构成的集合。Kok 猜想，对每个整数 $n\\ge 3$，$|X_n|=3$ 当且仅当存在整数 $t\\ge 2$ 使 $n=a(t)$，其中 $a(t)=2\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-(t+2)$。下取整作用于整个分式。该公式沿用 OEIS A134859 的下标 $t$，略去首项 $a(1)=1$。保留的前几项图阶是 $6,9,14,19,22,27,30$。原文的 $p$-graphical 附款将本情形写作 $p(G)=|X|=3$。按第 1 节的数值实现定义，在满足 $|X_n|=3$ 的图族上取参数为图阶 $p(G)=|V(G)|$，每个保留项由 $J_{a(t)}(x)$ 实现。",
+          "title": "Kok 猜想 2.5(c)：恰有三个最大度顶点的线性 Jaco 图",
+          "value": "精确刻画恰有三个顶点并列达到最大度的图阶，将有限线性 Jaco 图的度结构与 Wythoff AAA 数列联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok"
+        ],
+        "locator": "arXiv:2507.16500v1, §2.2, Conjecture 2.5(c), printed p. 5, with the accompanying p-graphical clause on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Kok posed the conjecture in 2025. The Omega Institute’s TrureTuring formalizes the complete enumeration in JacoTripleMaximizers.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "ce2da63743a1696f5631d4f53d519e7836061870",
+        "sha256": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918"
+      },
+      "state": "preparing",
+      "target_digest": "d0db83e95d689d29437de4da5c746fd9c498b4874a757403246ddb01ef15e801"
+    }
+  }
 }
