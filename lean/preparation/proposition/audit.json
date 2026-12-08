@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint table gives r_1=2 and r_2=3, so its n=3 truncation is precisely the initial path. The dummy entry at zero is excluded from the counts.",
+      "clause": "finite-linear-jaco-graph",
+      "conclusion": "Each step adds exactly the first min(n-i,i-d_i) higher labels, as prescribed by Section 2 steps (a)–(c).",
+      "definitions": "At each label i the recurrence counts earlier neighbors d_i and appends the endpoint 2i-d_i. The graph uses the endpoint of the smaller label and symmetrizes the rule.",
+      "dependencies": "Section 2 and the earlier graph definitions in arXiv:1506.06538v1, Definitions 1.1, 2.1 and 2.2. The frozen code uses Mathlib SimpleGraph.",
+      "hypotheses": "The source uses a finite simple underlying graph with the linear rule f(i)=i. The target uses n at least 3.",
+      "nonvacuity": "For every n at least 3 the interval has n labels. The recursion has at most i-1 earlier neighbors at positive label i.",
+      "quantifiers": "All labels in the interval from 1 to n and all pairs in increasing label order.",
+      "scope_and_credit": "The graph definitions provide the setting for the exact enumeration proposed by Johan Kok in Conjecture 2.5(c).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the set is {2}. At n=6 Table 1 gives {3,4,5}.",
+      "clause": "maximum-degree-vertices",
+      "conclusion": "The cardinality condition counts ties for the maximum degree in the given graph.",
+      "definitions": "The Delta-set contains every vertex whose ordinary degree equals the graph maxDegree. The subtype embedding maps those vertices to their distinct labels.",
+      "dependencies": "Section 2, immediately before Table 1, and Table 1 column 5. Mathlib degree and maxDegree on the finite simple graph.",
+      "hypotheses": "Degrees are computed after truncation at n.",
+      "nonvacuity": "The interval is nonempty on the stated domain, and a finite degree maximum is attained.",
+      "quantifiers": "The filter ranges over every vertex of the same finite J_n(x).",
+      "scope_and_credit": "This is Kok's within-graph Delta-set. Conjectures 2.2 and 2.3 concern maximum-degree values across orders, and parts 2.5(a) and 2.5(b) use cardinalities one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a(1)=1 is excluded, and t=2,3,4 give 6,9,14.",
+      "clause": "a134859-formula",
+      "conclusion": "The right-hand side is the adapted sequence A134859 in the fixed arXiv text.",
+      "definitions": "The integer floor applies to the entire real product t times (1+sqrt(5)) squared divided by four. Multiplication by 2 and subtraction of t+2 are in the integers.",
+      "dependencies": "Conjecture 2.5(c) HTML anchor S2.Thmtheorem5.p4 and OEIS A134859 formula and offset. The target uses Mathlib real square root and integer floor.",
+      "hypotheses": "The OEIS offset is 1,2. The source uses the original index and starts at t=2.",
+      "nonvacuity": "There are arbitrarily large admissible indices, and a(t) is at least 3 for each t at least 2 by phi squared at least 2.",
+      "quantifiers": "The natural-number term index t represents each integer t on the source domain t at least 2.",
+      "scope_and_credit": "The A134859 formula and the graph-order identification are credited separately to OEIS and Kok, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 is in scope, has one maximum-degree vertex, and is below every retained term. The first positive witness is n=6, t=2.",
+      "clause": "exact-enumeration",
+      "conclusion": "Exactly the admissible A134859 terms occur as orders with a Delta-set of cardinality three.",
+      "definitions": "Uses the above finite graph, its full Delta-set and the exact formula for the order.",
+      "dependencies": "The frozen proposition imports Mathlib. The later fixed TrureTuring theorem supplies the closed form and exact enumeration for the independently checked solution.",
+      "hypotheses": "n at least 3 and t at least 2 are precisely the printed bounds.",
+      "nonvacuity": "Table 1 gives several witnesses, including n=6 and n=9. The domain and both sides have genuine instances.",
+      "quantifiers": "For every n at least 3, there is an existential index t at least 2 on the right side of a biconditional.",
+      "scope_and_credit": "This is the full enumeration in Johan Kok, arXiv:2507.16500v1, Section 2.2, Conjecture 2.5(c), printed page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first witness is J_6(x), and the excluded seed J_1(x) is outside the graph family under consideration.",
+      "clause": "graph-order-realization",
+      "conclusion": "For each t at least 2 choose n=a(t), use t as the witness in the right-to-left implication, and use the fact that the vertex type has cardinality n. This gives one family indexed by the retained terms.",
+      "definitions": "Read the printed condition |X|=3 as the selector for the family and use graph order as the numerical parameter, in accordance with the order enumeration and the definition of p-graphical in Section 1.",
+      "dependencies": "Section 1, printed page 2, and the shared paragraph following Conjecture 2.5(c) on page 6. The realization follows from the enumerating proposition and the elementary bound.",
+      "hypotheses": "For t at least 2 the explicit value a(t) is at least 3: phi squared at least 2 gives floor(t phi squared) at least 2t and a(t) at least 3t-2.",
+      "nonvacuity": "The graph order takes the values 6,9,14 and all subsequent retained terms on this selected family.",
+      "quantifiers": "Every retained term has a graph witness in the family, including each t at least 2.",
+      "scope_and_credit": "The source prints the family condition at the parameter position. The manuscript preserves this wording and explains the graph-order reading of its consequence for part (c).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b326887b45ab72df631580441d6059869ce5c7c0d38221553f6fc3218ed43ff9",
+  "repository": "lean4human/L4H-20261208-093135-245F-KokJacoThreeMaximumDegreeVertices",
+  "reviewer_operation": "site-review-m1QgNm9nNjfrQDpgDICDEqN6SkTkiXHndfHfXkJol8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source concerns the exact set of orders n at least 3 for which the whole maximum-degree set has three vertices. The checked target includes the defining graph construction, the full Delta-set, both inclusions and the exact A134859 formula restricted to t at least 2. The graph-order interpretation of the accompanying paragraph follows by taking n=a(t) with p(J_n)=n in the subfamily selected by cardinality three. The manuscript identifies the printed condition and explains this interpretation in both languages. Parts (a) and (b) classify different subfamilies.",
+  "source_digest": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $1\\le i<j\\le n$ put an edge between $v_i$ and $v_j$ exactly when $j\\le r_i$.",
+      "id": "finite-linear-jaco-graph",
+      "lean_fragment": "def kokTwoFiveCEndpoints : ℕ → Array ℕ\n  | 0 => ([0] : List ℕ).toArray\n  | i + 1 =>\n    let endpoints := kokTwoFiveCEndpoints i\n    let earlierNeighbors := ((Finset.range (i + 1)).filter\n      fun k => 1 ≤ k ∧ i + 1 ≤ endpoints[k]!).card\n    endpoints.push (2 * (i + 1) - earlierNeighbors)\n\nabbrev KokTwoFiveCVertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\n/-- The underlying simple graph, truncated to the first `n` vertices. -/\ndef kokTwoFiveCJaco (n : ℕ) : SimpleGraph (KokTwoFiveCVertex n) where\n  Adj u v := (u.val < v.val ∧ v.val ≤ (kokTwoFiveCEndpoints u.val).back!) ∨\n    (v.val < u.val ∧ u.val ≤ (kokTwoFiveCEndpoints v.val).back!)\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro u h\n    rcases h with h | h <;> exact (lt_irrefl u.val) h.1⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_n$ be the set of all vertices of maximum degree in the finite linear Jaco graph $J_n(x)$.",
+      "id": "maximum-degree-vertices",
+      "lean_fragment": "noncomputable def kokTwoFiveCDeltaSet (n : ℕ) : Finset ℕ := by\n  classical\n  exact (Finset.univ.filter fun v : KokTwoFiveCVertex n =>\n    (kokTwoFiveCJaco n).degree v = (kokTwoFiveCJaco n).maxDegree).map\n      (Function.Embedding.subtype _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n=a(t)$, where $a(t)=2\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-(t+2)$.",
+      "id": "a134859-formula",
+      "lean_fragment": "noncomputable def kokTwoFiveCOrder (t : ℕ) : ℤ :=\n  2 * ⌊(t : ℝ) * ((1 + Real.sqrt 5) ^ 2 / 4)⌋ - ((t : ℤ) + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kok conjectures that for every integer $n\\ge 3$, $|X_n|=3$ if and only if there is an integer $t\\ge 2$",
+      "id": "exact-enumeration",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((kokTwoFiveCDeltaSet n).card = 3 ↔\n      ∃ t : ℕ, 2 ≤ t ∧ (n : ℤ) = kokTwoFiveCOrder t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and each retained term is realized by $J_{a(t)}(x)$.",
+      "id": "graph-order-realization",
+      "lean_fragment": "((kokTwoFiveCDeltaSet n).card = 3 ↔\n      ∃ t : ℕ, 2 ≤ t ∧ (n : ℤ) = kokTwoFiveCOrder t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce2da63743a1696f5631d4f53d519e7836061870",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact two-way enumeration with the finite one-based construction and the original sequence offset. The indexed graph-order realization follows by taking the graph of each named order.",
+      "credit": "Johan Kok states the A134859 conjecture in arXiv:2507.16500v1 (22 July 2025), Section 2.2. Ma and Zhang give an equivalent recurrence in Corollary 6 of their fixed Zenodo version 3 (10.5281/zenodo.24369124), crediting Shivam Patel's classification in MathDB 369424 and citing Kok's related 2016 Conjecture 2.16.1. TrureTuring supplies a checked theorem at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Table 1 shows orders at which three vertices share the maximum degree. Conjecture 2.5(c) connects the complete set of those orders to Wythoff AAA numbers.",
+      "statement": "Let $X_n$ be the set of all vertices of maximum degree in the finite linear Jaco graph $J_n(x)$. Kok conjectures that for every integer $n\\ge 3$, $|X_n|=3$ if and only if there is an integer $t\\ge 2$ with $n=a(t)$, where $a(t)=2\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-(t+2)$. The floor applies to the entire fraction. This is OEIS A134859 at its original index $t$, with the term $a(1)=1$ omitted. The first retained orders are $6,9,14,19,22,27,30$. The accompanying $p$-graphical clause writes $p(G)=|X|=3$ for this case. In terms of the numerical realization defined in Section 1, the parameter is the graph order $p(G)=|V(G)|$ on the family selected by $|X_n|=3$, and each retained term is realized by $J_{a(t)}(x)$.",
+      "title": "Kok’s Conjecture 2.5(c) on linear Jaco graphs with three maximum-degree vertices"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留从 1 开始编号的有限图构造及原数列下标，给出图阶的双向枚举。逐项选取对应图阶的 Jaco 图即可实现整个数列。",
+      "credit": "Johan Kok 在 2025 年 7 月 22 日的 arXiv:2507.16500v1 第 2.2 节提出 A134859 表述。Ma 与 Zhang 在 Zenodo 第 3 版（10.5281/zenodo.24369124）推论 6 给出等价递推，归功于 Shivam Patel 对 MathDB 369424 的分类，并引述 Kok 2016 年的相关猜想 2.16.1。TrureTuring 的固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 提供了经过检查的定理。",
+      "motivation": "表 1 给出若干恰有三个顶点并列达到最大度的图阶。猜想 2.5(c) 以 Wythoff AAA 数列刻画全部这类图阶。",
+      "statement": "设 $X_n$ 为有限线性 Jaco 图 $J_n(x)$ 中所有达到最大度的顶点构成的集合。Kok 猜想，对每个整数 $n\\ge 3$，$|X_n|=3$ 当且仅当存在整数 $t\\ge 2$ 使 $n=a(t)$，其中 $a(t)=2\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-(t+2)$。下取整作用于整个分式。该公式沿用 OEIS A134859 的下标 $t$，略去首项 $a(1)=1$。保留的前几项图阶是 $6,9,14,19,22,27,30$。原文的 $p$-graphical 附款将本情形写作 $p(G)=|X|=3$。按第 1 节的数值实现定义，在满足 $|X_n|=3$ 的图族上取参数为图阶 $p(G)=|V(G)|$，每个保留项由 $J_{a(t)}(x)$ 实现。",
+      "title": "Kok 猜想 2.5(c)：恰有三个最大度顶点的线性 Jaco 图"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093135-245F-KokJacoThreeMaximumDegreeVertices",
+  "review_scope": {
+    "boundary_cases": "The initial graph J_3(x) is the three-vertex path and has one maximizer. The omitted A134859 term is a(1)=1. The first graph order in the classified subfamily is a(2)=6.",
+    "correspondence": {
+      "conclusion": "The Delta-set has cardinality three exactly for the adapted sequence orders. The graph-order realization in the selected subfamily is a consequence.",
+      "correspondence": "The endpoint table implements the degree cap after accounting for earlier neighbors. The Finset filter gives the Delta-set. The integer formula and biconditional preserve the offset and both inclusions. The realization uses the corresponding order as a witness.",
+      "definitions": "Finite linear Jaco graph from Section 2, full set of vertices of maximum finite-graph degree, and the A134859 floor formula at its original index.",
+      "hypotheses": "The explicit domains are n at least 3 and t at least 2. Each graph is the specified finite simple underlying graph with linear rule f(i)=i.",
+      "reviewer": "site-review-m1QgNm9nNjfrQDpgDICDEqN6SkTkiXHndfHfXkJol8U",
+      "scope": "All graph orders in part (c) and all retained indices. The shared p-graphical consequence is read for this subfamily using the graph-order parameter.",
+      "source_statement": "Johan Kok, arXiv:2507.16500v1, Section 2.2, Conjecture 2.5(c), printed page 5 and the shared implication on page 6."
+    },
+    "dependencies": "The frozen Lean definitions use Mathlib. The printed construction, Section 1 definition of p-graphical, OEIS A134859 offset and exact formula, and source citations establish the correspondence.",
+    "domains": "Natural numbers with the indicated lower bounds represent the graph orders and indices. All comparisons with the floor formula take place in the integers.",
+    "nonvacuity": "All orders at least 3 give nonempty finite graphs, and every retained index gives an eligible order. Table 1 gives checks at orders 6, 9 and 14.",
+    "preparer": "site-publication-ce2da63743a1696f5631d4f53d519e7836061870",
+    "reviewer": "site-review-m1QgNm9nNjfrQDpgDICDEqN6SkTkiXHndfHfXkJol8U",
+    "source_sha256": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918",
+    "target_digest": "d0db83e95d689d29437de4da5c746fd9c498b4874a757403246ddb01ef15e801"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok"
+    ],
+    "locator": "arXiv:2507.16500v1, §2.2, Conjecture 2.5(c), printed p. 5, with the accompanying p-graphical clause on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Kok posed the conjecture in 2025. The Omega Institute’s TrureTuring formalizes the complete enumeration in JacoTripleMaximizers.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "ce2da63743a1696f5631d4f53d519e7836061870",
+    "sha256": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918"
+  },
+  "source_digest": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918",
+  "sources": {
+    "README.md": {
+      "sha256": "8b3db891b88723f72fe6b75efa316500ed19e67d0ff5f4a5e4a5b5110b248918"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Right endpoint after processing each one-based vertex, with a dummy entry at zero. -/\ndef kokTwoFiveCEndpoints : ℕ → Array ℕ\n  | 0 => ([0] : List ℕ).toArray\n  | i + 1 =>\n    let endpoints := kokTwoFiveCEndpoints i\n    let earlierNeighbors := ((Finset.range (i + 1)).filter\n      fun k => 1 ≤ k ∧ i + 1 ≤ endpoints[k]!).card\n    endpoints.push (2 * (i + 1) - earlierNeighbors)\n\nabbrev KokTwoFiveCVertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\n/-- The underlying simple graph, truncated to the first `n` vertices. -/\ndef kokTwoFiveCJaco (n : ℕ) : SimpleGraph (KokTwoFiveCVertex n) where\n  Adj u v := (u.val < v.val ∧ v.val ≤ (kokTwoFiveCEndpoints u.val).back!) ∨\n    (v.val < u.val ∧ u.val ≤ (kokTwoFiveCEndpoints v.val).back!)\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro u h\n    rcases h with h | h <;> exact (lt_irrefl u.val) h.1⟩\n\n/-- The set of labels of the vertices attaining the maximum degree. -/\nnoncomputable def kokTwoFiveCDeltaSet (n : ℕ) : Finset ℕ := by\n  classical\n  exact (Finset.univ.filter fun v : KokTwoFiveCVertex n =>\n    (kokTwoFiveCJaco n).degree v = (kokTwoFiveCJaco n).maxDegree).map\n      (Function.Embedding.subtype _)\n\n/-- Kok's A134859 formula with the floor taken in the integers. -/\nnoncomputable def kokTwoFiveCOrder (t : ℕ) : ℤ :=\n  2 * ⌊(t : ℝ) * ((1 + Real.sqrt 5) ^ 2 / 4)⌋ - ((t : ℤ) + 2)\n\n/-- Johan Kok, arXiv:2507.16500v1, Conjecture 2.5(c). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((kokTwoFiveCDeltaSet n).card = 3 ↔\n      ∃ t : ℕ, 2 ≤ t ∧ (n : ℤ) = kokTwoFiveCOrder t)\n",
+    "state": "preparing",
+    "target_digest": "d0db83e95d689d29437de4da5c746fd9c498b4874a757403246ddb01ef15e801"
+  },
+  "target_id": "proposition"
+}
